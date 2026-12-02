@@ -1,0 +1,6 @@
+import{r as e}from"./chunk-DECur_0Z.js";import{n as t,t as n}from"./jsx-runtime-CP2iHdEU.js";var r=e(t(),1),i=n();function a(){return(0,r.useEffect)(()=>{let e=navigator.userAgent||navigator.vendor||window.opera;if(/iPad|iPhone|iPod/.test(e)&&!window.MSStream){window.location.replace(`https://apps.apple.com/ar/app/wepi-app/id6801576564`);return}if(/android/i.test(e)){window.location.replace(`https://play.google.com/store/apps/details?id=com.wepi.app`);return}window.location.replace(`/`)},[]),(0,i.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,alignItems:`center`,justifyContent:`center`,height:`100vh`,backgroundColor:`#f9fafb`,fontFamily:`Inter, sans-serif`},children:[(0,i.jsx)(`img`,{src:`https://i.postimg.cc/htHr0QMM/Tarde-de-superclasico-(1)-(1).png`,alt:`Wepi`,style:{width:`150px`,marginBottom:`20px`}}),(0,i.jsx)(`div`,{style:{border:`4px solid #f3f3f3`,borderTop:`4px solid #d32f2f`,borderRadius:`50%`,width:`40px`,height:`40px`,animation:`spin 1s linear infinite`}}),(0,i.jsx)(`p`,{style:{marginTop:`20px`,color:`#666`,fontWeight:`500`},children:`Redirigiendo a tu tienda de aplicaciones...`}),(0,i.jsx)(`style`,{children:`
+          @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+        `})]})}export{a as default};

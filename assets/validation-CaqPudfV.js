@@ -1,0 +1,1 @@
+var e=e=>!e||typeof e!=`string`?!1:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(e.trim());export{e as t};
