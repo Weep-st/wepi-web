@@ -1,4 +1,4 @@
-import{r as e}from"./chunk-DECur_0Z.js";import{n as t,t as n}from"./jsx-runtime-CP2iHdEU.js";import"./supabase-CVuPpFIO.js";import{bn as r}from"./api-CyeFCkKF.js";import{a as i,i as a,r as o}from"./index-dWehtvxf.js";var s=e(t(),1),c={pedir:{title:`Clientes y Usuarios`,version:`v1.2`,terminos:`1.1 Naturaleza del servicio:
+import{r as e}from"./chunk-DECur_0Z.js";import{n as t,t as n}from"./jsx-runtime-CP2iHdEU.js";import"./supabase-CVuPpFIO.js";import{bn as r}from"./api-CyeFCkKF.js";import{a as i,i as a,r as o}from"./index-Duw0-L0U.js";var s=e(t(),1),c={pedir:{title:`Clientes y Usuarios`,version:`v1.2`,terminos:`1.1 Naturaleza del servicio:
 Wepi es una plataforma digital de intermediación tecnológica que conecta a usuarios consumidores con comercios adheridos (gastronómicos, kioscos, tiendas, etc.) y con repartidores independientes para coordinar la logística de entrega a domicilio. Wepi no elabora, manipula ni comercializa directamente los productos ofrecidos por los comercios.
 
 1.2 Relación contractual y responsabilidad de productos:
