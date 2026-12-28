@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BvLZGn4F.js";import{c as t,u as n}from"./index-DtIk7pnj.js";var r=e();function i({sola:e,alVolver:i,onClick:a,children:o,...s}){let c=n({cerrar:i??a,sola:e});return(0,r.jsx)(`div`,{...s,onClick:a,"data-ventana":t(c,e),children:o})}export{i as t};
