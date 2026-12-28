@@ -1,0 +1,1 @@
+var e=`ABCDEFGHJKMNPQRSTUVWXYZ23456789`;function t(t=``,n=10){let r=crypto.getRandomValues(new Uint8Array(n));return t+Array.from(r,t=>e[t%31]).join(``)}function n(e){let t=10**(e-1),n=9*t,r=Math.floor(2**32/n)*n,i;do[i]=crypto.getRandomValues(new Uint32Array(1));while(i>=r);return String(t+i%n)}export{t as n,n as t};

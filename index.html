@@ -1,205 +1,150 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta name="apple-itunes-app" content="app-id=6801576564">
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Qué puede ejecutar esta página: solo código propio y de los servicios que usa Wepi. No corre dentro de las
+      // apps (ahí la página sale de https://localhost sin puerto o de capacitor://), que se cargan de otra manera.
+      (function (l) {
+        if (!/(^|\.)wepi\.com\.ar$/.test(l.hostname) && !(l.hostname === 'localhost' && l.port)) return;
+        var regla = document.createElement('meta');
+        regla.httpEquiv = 'Content-Security-Policy';
+        regla.content = [
+          "default-src 'self' https: wss: data: blob:",
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com https://*.google-analytics.com"
+            + ' https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://apis.google.com https://accounts.google.com'
+            + ' https://*.googleapis.com https://*.gstatic.com https://connect.facebook.net https://onesignal.com https://*.onesignal.com'
+            + ' https://static.cloudflareinsights.com',
+          "style-src 'self' 'unsafe-inline' https:",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'self' https:",
+        ].join('; ');
+        document.head.appendChild(regla);
+      })(window.location);
+    </script>
     <title>Wepi | Pedidos y Delivery</title>
     <meta name="description" content="La forma más fácil y rápida de pedir comida en Santo Tomé. Pedí, te lo llevamos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wepi" />
+    <meta property="og:title" content="Wepi | Pedidos y Delivery" />
+    <meta property="og:description" content="Pedí en los locales de tu ciudad y te lo llevamos." />
+    <meta property="og:image" content="https://wepi.com.ar/icons/icon-512x512.png" />
+    <meta property="og:locale" content="es_AR" />
     <meta name="theme-color" content="#c62828" />
     <meta name="facebook-domain-verification" content="kelxzq1qkvuwbh7tmlewdjiw36tgkw" />
-    <link rel="preconnect" href="https://jskxfescamdjesdrcnkf.supabase.co" crossorigin />
-    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png" />
-    <script>
-      (function() {
-        var l = window.location;
-        var path = l.pathname;
-        var search = l.search;
-        
-        // Soporte para redirección SPA (GitHub Pages hack)
-        if (search && search.indexOf('p=/') !== -1) {
-          path = search.split('p=')[1].split('&')[0].replace(/~and~/g, '&');
-        }
-
-        var config = { name: "Wepi", start: "/", title: "Wepi" };
-        if (path.startsWith('/pedir') || path.startsWith('/mis-pedidos')) { config = { name: "Wepi - Pedidos", start: "/pedir", title: "Wepi - Pedidos" }; }
-        else if (path.startsWith('/pruebas')) { config = { name: "Wepi - Pruebas", start: "/pruebas", title: "Wepi - Pruebas" }; }
-        else if (path.startsWith('/locales') || path.startsWith('/prueba')) { config = { name: "Wepi - Locales", start: "/locales", title: "Wepi - Locales" }; }
-        else if (path.startsWith('/admin')) { config = { name: "Wepi - Admin", start: "/admin", title: "Wepi - Admin" }; }
-        else if (path.startsWith('/repartidores')) { config = { name: "Wepi - Repartidores", start: "/repartidores", title: "Wepi - Repartidores" }; }
-        
-        // URL Robusta para start_url (usa el truco de ?p= para evitar recortes de Safari)
-        var pwaStartUrl = 'https://wepi.com.ar' + (config.start === '/' ? '/?mode=pwa' : '/?p=' + config.start + '&mode=pwa');
-
-        var manifest = {
-          "name": "Wepi | Pedidos y Delivery",
-          "short_name": "Wepi",
-          "description": "Plataforma de Pedidos y Delivery",
-          "start_url": pwaStartUrl,
-          "scope": "/",
-          "display": "standalone",
-          "background_color": "#ffffff",
-          "theme_color": "#c62828",
-          "icons": [
-            { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-            { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
-          ]
-        };
-
-        // Crear Manifest vía Blob
-        var blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
-        var manifestUrl = URL.createObjectURL(blob);
-        
-        if (!path.startsWith('/pedir') && !path.startsWith('/mis-pedidos')) {
-          var link = document.createElement('link');
-          link.id = 'manifest-link';
-          link.rel = 'manifest';
-          link.href = manifestUrl;
-          document.head.appendChild(link);
-        }
-
-        // Canonical dinámico
-        var absoluteStartUrl = l.origin + config.start;
-        var canonical = document.createElement('link');
-        canonical.id = 'canonical-link';
-        canonical.rel = 'canonical';
-        canonical.href = absoluteStartUrl;
-        document.head.appendChild(canonical);
-
-        // Apple Meta Tags Dinámicos
-        var updateApple = function() {
-          var metaTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-          if (!metaTitle) {
-            metaTitle = document.createElement('meta');
-            metaTitle.name = 'apple-mobile-web-app-title';
-            document.head.appendChild(metaTitle);
-          }
-          metaTitle.content = config.title;
-        };
-        
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', updateApple);
-        } else {
-          updateApple();
-        }
-      })();
-    </script>
+    <meta name="apple-itunes-app" content="app-id=6801576564" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
-    
-    <!-- Cache Control -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    
-    <script>
-      // GA Consent Mode v2: Default State
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      
-      gtag('consent', 'default', {
-        'ad_storage': 'denied',
-        'analytics_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied'
-      });
-    </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5QRZYRMZH2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <!-- De dónde vienen los datos y las fotos: la conexión se abre ya, mientras baja la app -->
+    <link rel="preconnect" href="https://jskxfescamdjesdrcnkf.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://wsrv.nl" />
 
-      gtag('config', 'G-5QRZYRMZH2');
-    </script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="text/javascript">
-      // https://github.com/rafgraph/spa-github-pages
-      (function(l) {
-        if (l.search[1] === 'p') {
-          var p = l.search.slice(3).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&')
-          });
-          var q = p[1] ? '?' + p[1].slice(2) : '';
-          window.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + p[0] + q + l.hash
-          );
+    <script id="antes-de-pintar">
+      // Lo que no puede esperar a que baje la app. Lo cuida tests/frontend/arranque.test.mjs.
+      (function (w, d) {
+        var l = w.location;
+
+        // Accesos directos y enlaces viejos: /?p=/pedir&q=mesa=1
+        var vieja = /^\?p=\/?([^&]*)(.*)$/.exec(l.search);
+        if (vieja) {
+          var consulta = vieja[2].replace(/^&q=/, '&').slice(1);
+          var limpiar = function (t) { return t.replace(/~and~/g, '&'); };
+          w.history.replaceState(null, '', '/' + limpiar(vieja[1]) + (consulta ? '?' + limpiar(consulta) : '') + l.hash);
         }
-      }(window.location));
-    </script>
-    <!-- Facebook Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window,document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-     fbq('init', '1625250032028444'); 
-    fbq('track', 'PageView');
-    </script>
-    <!-- End Facebook Pixel Code -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-    <script>
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function(OneSignal) {
-        console.log("🔔 OneSignal: Initializing...");
-        
+
+        var ruta = l.pathname === '/' ? '/pedir' : l.pathname;
+
+        // En Android la web ofrece abrir la app. Si no está instalada, vuelve acá mismo: cuanto antes, menos se baja dos veces.
+        var enWepi = /(^|\.)wepi\.com\.ar$/.test(l.hostname);
+        var deCliente = /^\/(pedir|mis-pedidos|r)(\/|$)/.test(ruta) || /[?&](utm_source|utm_campaign|ref)=/.test(l.search);
         try {
-          await OneSignal.init({
-            appId: "a97550a5-7c54-4c92-a672-e5781f25d22c",
-            safari_web_id: "web.onesignal.auto.1cd53ad7-1124-4d48-8712-0a155e6245f9",
-            allowLocalhostAsSecureOrigin: true,
-            serviceWorkerParam: { scope: "/" },
-            serviceWorkerPath: "OneSignalSDKWorker.js",
-            notifyButton: {
-              enable: false, // Ocultamos el botón nativo para usar nuestro banner personalizado
-            }
-          });
-          console.log("🔔 OneSignal: Success!");
-        } catch (e) {
-          console.error("🔔 OneSignal Init Error:", e);
-          const errorStr = e.toString();
-          if (errorStr.includes("Can only be used on:")) {
-            console.warn("⚠️ Error de dominio detectado. Limpiando...");
-            if (window.indexedDB) {
-              const req = window.indexedDB.deleteDatabase("OneSignalSDK");
-              req.onsuccess = () => console.log("✅ Caché de OneSignal eliminada.");
-            }
+          if (enWepi && deCliente && /Android/i.test(w.navigator.userAgent)
+            && !w.sessionStorage.getItem('wepi_auto_app_redirect_tried')) {
+            w.sessionStorage.setItem('wepi_auto_app_redirect_tried', 'true');
+            var volver = l.href + (l.search ? '&' : '?') + 'tried=1';
+            l.href = 'intent://wepi.com.ar' + ruta + l.search
+              + '#Intent;scheme=https;package=com.wepi.app;S.browser_fallback_url=' + encodeURIComponent(volver) + ';end;';
           }
-        }
-      });
+        } catch (e) { /* sin almacenamiento no se intenta: quedaría yendo y viniendo */ }
+
+        // Qué teléfono es: cada uno tiene su diseño. Un iPad se presenta como una Mac, pero con pantalla táctil.
+        // Con ?plataforma=ios se ve en la computadora el diseño de iPhone, hasta cerrar la pestaña.
+        var agente = w.navigator.userAgent;
+        var esIos = /iPhone|iPad|iPod/.test(agente) || (/Macintosh/.test(agente) && w.navigator.maxTouchPoints > 1);
+        var plataforma = esIos ? 'ios' : /Android/i.test(agente) ? 'android' : 'web';
+        try {
+          var pedida = /[?&]plataforma=(ios|android|web)\b/.exec(l.search);
+          if (pedida) w.sessionStorage.setItem('wepi:plataforma', pedida[1]);
+          plataforma = w.sessionStorage.getItem('wepi:plataforma') || plataforma;
+        } catch (e) { /* sin almacenamiento vale la del teléfono */ }
+        d.documentElement.dataset.plataforma = plataforma;
+
+        // El tema elegido, para que en modo oscuro no aparezca un fogonazo blanco
+        var tema;
+        try { tema = JSON.parse(w.localStorage.getItem('wepi:tema')).valor; } catch (e) { /* no eligió */ }
+        var oscuro = tema === 'oscuro' || (tema === 'auto' && w.matchMedia('(prefers-color-scheme: dark)').matches);
+        var conTema = /^\/(pedir|shops|p|mandados|mis-pedidos)(\/|$)/.test(ruta);
+        d.documentElement.dataset.tema = oscuro && conTema ? 'oscuro' : 'claro';
+      })(window, document);
     </script>
-    <script type="module" crossorigin src="/assets/index-BRvojJcI.js"></script>
+    <script>(function pedirPantalla(archivos, pantallas, disenos, inicio) {
+	const ruta = location.pathname === "/" ? inicio : location.pathname;
+	const pantalla = pantallas.find(([rutas]) => new RegExp(rutas).test(ruta));
+	[...disenos[document.documentElement.dataset.plataforma] ?? [], ...pantalla?.[1] ?? []].forEach((n) => {
+		const enlace = document.createElement("link");
+		const estilo = archivos[n].endsWith(".css");
+		enlace.rel = estilo ? "preload" : "modulepreload";
+		if (estilo) enlace.as = "style";
+		enlace.crossOrigin = "";
+		enlace.href = `/${archivos[n]}`;
+		document.head.append(enlace);
+	});
+})(["assets/Tienda-DDthHpxX.js","assets/Tienda-MdO4RNli.css","assets/HelpChatbot-LfVkoH9n.css","assets/esm-7o58pvn0.js","assets/plus-D45yiHLb.js","assets/createLucideIcon-B8VBGHlm.js","assets/MomentoArgentino-BUhhm3Be.js","assets/fechas-CIAlmRGF.js","assets/pesos-DWqMUrFX.js","assets/version-BqK8zZxW.js","assets/avisos-_qDZUhAV.js","assets/Foto-CFlsDS_V.js","assets/tiempoReal-QzV0o51G.js","assets/billetera-DZiGCwg_.js","assets/leerTodo-DQb2Zuxp.js","assets/catalogo-_ZdsZex7.js","assets/WepiServiceHeader-SUuC8akh.js","assets/clientes-CGPSCkIT.js","assets/administracion-DRjp2_Bf.js","assets/pedidos-DWjMc7HF.js","assets/mundial-BSAyz-EZ.js","assets/cierre-BHEl2v-V.js","assets/EstadoDePedido-uoTq4h9P.js","assets/comercios-BBHiPBte.js","assets/usePasswordRecovery-EUNtE0SR.js","assets/validacion-DXOdyeZ9.js","assets/ConvenioDeEnvioGratis-ByHELX7h.js","assets/envioGratis-DMRVF-sd.js","assets/enTandas-uQWu09lu.js","assets/marketing-Beh6McWs.js","assets/metricas-YQpOd743.js","assets/notificaciones-DR7fGT1x.js","assets/pagos-BYVtlQHx.js","assets/WepiBottomNav-CmKupvHg.js","assets/WepiBottomNav-BwGLXtsu.css","assets/despacho-C8vOXM4k.js","assets/useRepetirPedido-Dv8Hc3NX.js","assets/promociones-CoE7Ng02.js","assets/repartidores-B0ks5KhU.js","assets/whatsapp-COuSheah.js","assets/WepiIcons-BJGMlHTE.js","assets/compartir-C1hSwLyL.js","assets/MandadosApp-cO44lNAt.js","assets/MandadosApp-DYI9JbsW.css","assets/arrow-right-B0F4UCxv.js","assets/check-UvPWAbd9.js","assets/circle-check-DKYtpBbR.js","assets/phone-CSxiyKU8.js","assets/refresh-cw-CkDMLVDh.js","assets/shield-check-eW2hAiD3.js","assets/trash-BRq_s-Gg.js","assets/triangle-exclamation-point-CTzRg33e.js","assets/upload-5TYq6UWW.js","assets/utensils-crossed-BAKshfTQ.js","assets/users-B7nACvJw.js","assets/compartirMandado-Ci7DXDfy.js","assets/DriverSearchLoader-CEuAx_6X.js","assets/DriverSearchLoader-5mn7fH3Y.css","assets/CountdownTimer-FGxskipB.js","assets/MisPedidos-DBx2iFl8.js","assets/MisPedidos-DPs03AoE.css","assets/bell-ring-C_ZuRKfb.js","assets/message-circle-D99j5kNA.js","assets/send-DlPpyOvB.js","assets/x-Sm0y8bxl.js","assets/sonido-BJ97KNut.js","assets/useOrderChat-D74KVFem.js","assets/PanelRepartidor-D1l09beT.js","assets/PanelRepartidor-BaeVIu5z.css","assets/award-DirhmPxK.js","assets/chevron-down-ChdGtWN1.js","assets/clock-leBiv-1t.js","assets/copy-CMn58mQa.js","assets/credit-card-cv2Z1dmC.js","assets/download-Br0Tni5g.js","assets/file-text-Dd3vc39U.js","assets/flag-PRjO8DrX.js","assets/map-pin-CLvPqv-h.js","assets/PanelRepartidor-D10tGNjM.js","assets/PanelRepartidor-BoL3igoL.css","assets/megaphone-BrDOkG4E.js","assets/package-DUkOPdU9.js","assets/person-cycling-BXQUsPvm.js","assets/shopping-bag-ajq2fG2x.js","assets/sparkles-w-cWACkn.js","assets/store-CWI-a41L.js","assets/trending-up-DRq9gQFk.js","assets/user-D86sDqW6.js","assets/wallet-M9r7MRYs.js","assets/ubicacion-DSmEq95Q.js","assets/flotas-B8rH-LwI.js","assets/liquidaciones-CjIa8mkj.js","assets/Cargando-PHS-NTQY.js","assets/PanelComercio-DdbhmC3k.js","assets/PanelComercio-BL3W5zMF.css","assets/bell-BaXFQ5dE.js","assets/book-open-Bh97Q3Mt.js","assets/calendar-lVGBiLPZ.js","assets/chart-column-CzIuT5aj.js","assets/clipboard-list-DtAPos9_.js","assets/key-round-ZyCK8OKi.js","assets/printer-C88n_xzU.js","assets/lock-C6RIJx72.js","assets/log-out-Ci2OmKQ_.js","assets/message-square-CT6mvCUW.js","assets/receipt-BuDJgh_T.js","assets/settings-DrtbBrZ5.js","assets/truck-DWt9OBsD.js","assets/imagenes-CmvinVW8.js","assets/simphony-Cv0nDm-n.js","assets/Interruptor-CZln-eB_.js","assets/PanelFlota-BysGeB1Q.js","assets/PanelFlota-D5MmTkJj.css","assets/ElegirUbicacion-DuyfJPNT.js","assets/ElegirUbicacion-Dl8gso2F.css","assets/locate-fixed-Cus4G07Y.js","assets/search-CoZwYUCd.js","assets/direccionEscrita-Be6KKZAr.js","assets/Hoja-D8NxIerG.js","assets/tag-BQRZi3bj.js","assets/building-complex-OrrvhBBw.js","assets/chevron-right-BMc1ZuHZ.js","assets/save-kT5xw42S.js","assets/file-spreadsheet-B6A996Y6.js","assets/mail-CRg0Zebm.js","assets/volume-x-DGwjggUG.js","assets/Tabla-BuDecwcv.js","assets/Tabla-Dnj2MOYh.css","assets/useAhora-0t271mTp.js","assets/ios-DVVts5UC.css"],[["^/(pedir|p|shops|pruebas)(/|$)",[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41]],["^/mandados",[42,43,5,44,45,46,47,48,49,50,51,52,53,54,11,12,16,55,32,33,34,21,22,35,56,57,38,58]],["^/mis-pedidos",[59,60,5,61,62,47,63,64,6,11,65,12,66,19,20,21,22,55,31,33,34,35,36,58,41]],["^/repartidores/?$",[67,68,3,5,69,45,70,46,71,72,73,74,75,76,77,78,79,80,62,81,82,47,48,49,83,84,85,86,51,87,88,64,6,7,9,10,11,65,12,89,66,18,14,23,24,25,90,91,28,31,35,22,38,92,58,41]],["^/(comercios|locales)/?$",[93,94,3,69,5,95,96,97,98,46,99,71,75,100,101,102,103,104,81,4,105,106,84,85,51,107,52,87,88,6,7,25,9,10,108,11,65,12,15,14,18,19,20,21,22,23,24,109,30,31,32,38,92,110]],["^/partners",[111,112,3,113,114,5,115,77,116,89,117,118,64,119,95,120,97,45,121,46,122,99,71,72,73,123,75,100,102,103,124,78,79,62,125,81,82,47,4,105,48,63,106,49,84,85,50,51,107,53,87,54,88,6,7,10,11,65,12,24,25,90,31,22,38,126,127,41,128]]],{"ios":[129]},"/pedir")</script>
+    <style>
+      .arranque { display: grid; place-content: center; justify-items: center; gap: 14px; min-height: 100vh; min-height: 100dvh; padding: 24px; background: #f6f6f7; color: #525866; font: 700 0.9rem Inter, system-ui, sans-serif; }
+      .arranque i { width: 38px; height: 38px; border: 3px solid rgba(198, 40, 40, 0.18); border-top-color: #c62828; border-radius: 50%; animation: arranque 0.75s linear infinite; }
+      [data-tema='oscuro'] .arranque { background: #101214; color: #a6aeb9; }
+      body { margin: 0; }
+      @keyframes arranque { to { transform: rotate(1turn); } }
+    </style>
+    <script type="module" crossorigin src="/assets/index-1vomOWOV.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/assertClassBrand-CiMSLMkD.js">
+    <link rel="modulepreload" crossorigin href="/assets/classPrivateFieldGet2-BXprl1HE.js">
+    <link rel="modulepreload" crossorigin href="/assets/classPrivateMethodInitSpec-Cw_OsnQp.js">
+    <link rel="modulepreload" crossorigin href="/assets/defineProperty-Df_FyI5P.js">
     <link rel="modulepreload" crossorigin href="/assets/chunk-DECur_0Z.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-D4M6sveU.js">
-    <link rel="modulepreload" crossorigin href="/assets/definitions-Bgj5a4gx.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-Bd6kSI7M.js">
-    <link rel="modulepreload" crossorigin href="/assets/esm-7S-qLvXY.js">
-    <link rel="modulepreload" crossorigin href="/assets/esm-Bpq0A1S8.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-CVuPpFIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-CP2iHdEU.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-C8VuGt1s.js">
-    <link rel="modulepreload" crossorigin href="/assets/api-DUPVqxvv.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DdoegaOf.css">
+    <link rel="modulepreload" crossorigin href="/assets/dist-DsZywsn1.js">
+    <link rel="modulepreload" crossorigin href="/assets/esm-DnJfz2nK.js">
+    <link rel="modulepreload" crossorigin href="/assets/Servicio-Cz60BhId.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DYpzXrK8.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-DEz34_E_.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BvLZGn4F.js">
+    <link rel="modulepreload" crossorigin href="/assets/cuandoHagaFalta-BHKKa2n1.js">
+    <link rel="modulepreload" crossorigin href="/assets/distancia-BCj984TT.js">
+    <link rel="modulepreload" crossorigin href="/assets/identificador-C7zhUO70.js">
+    <link rel="modulepreload" crossorigin href="/assets/sitio-WQviK_YN.js">
+    <link rel="modulepreload" crossorigin href="/assets/datos-DiLpT2oQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/funciones-B8oTbwMw.js">
+    <link rel="modulepreload" crossorigin href="/assets/crm-C5Totipj.js">
+    <link rel="modulepreload" crossorigin href="/assets/cuentas-D3PuwHdt.js">
+    <link rel="modulepreload" crossorigin href="/assets/Zona-Dx3F8L-7.js">
+    <link rel="modulepreload" crossorigin href="/assets/AlmacenLocal-N26osCRP.js">
+    <link rel="modulepreload" crossorigin href="/assets/ratoLibre-C_Mcwj-J.js">
+    <link rel="modulepreload" crossorigin href="/assets/traerArchivo-CWC75ofO.js">
+    <link rel="modulepreload" crossorigin href="/assets/configuracion-BoauqA1l.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C4vqJo_e.css">
   </head>
-    <noscript>
-      <img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=1625250032028444&ev=PageView&noscript=1"/>
-    </noscript>
-    <div id="root"></div>
+  <body>
+    <div id="root"><div class="arranque" role="status"><i aria-hidden="true"></i><span>Cargando Wepi…</span></div></div>
   </body>
 </html>

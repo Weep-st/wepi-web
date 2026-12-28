@@ -1,0 +1,1 @@
+var e=new Map;function t(t,n=globalThis.document){return e.has(t)||e.set(t,new Promise((r,i)=>{let a=n.createElement(`script`);a.src=t,a.async=!0,a.onload=()=>r(),a.onerror=()=>{e.delete(t),a.remove(),i(Error(`No se pudo bajar ${new URL(t).host}`))},n.head.append(a)})),e.get(t)}export{t};

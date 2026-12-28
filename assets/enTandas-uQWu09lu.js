@@ -1,0 +1,1 @@
+var e=100,t=4;async function n(n,r){let i=[...new Set(n)],a=Array.from({length:Math.ceil(i.length/e)},(t,n)=>i.slice(n*e,(n+1)*e)),o=[];for(let e=0;e<a.length;e+=t)o.push(...await Promise.all(a.slice(e,e+t).map(e=>r(e))));return{data:o.flatMap(({data:e})=>e??[]),error:o.find(({error:e})=>e)?.error??null}}export{n as t};

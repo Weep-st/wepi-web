@@ -1,0 +1,1 @@
+function e(e,t){let[n,r]=[e,t].map(e=>String(e).split(`.`).map(Number));for(let e=0;e<Math.max(n.length,r.length);e++){let t=(n[e]||0)-(r[e]||0);if(t!==0)return t<0}return!1}export{e as t};

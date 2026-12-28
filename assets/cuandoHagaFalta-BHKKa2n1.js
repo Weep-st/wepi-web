@@ -1,0 +1,1 @@
+function e(e,t){let n=null,r=()=>(n??=e().catch(e=>{throw n=null,e}),n);return t?.(()=>r().catch(()=>{})),new Proxy(Object.freeze({}),{get:(e,t)=>t===`then`||typeof t==`symbol`?void 0:async(...e)=>(await r())[t](...e)})}export{e as t};

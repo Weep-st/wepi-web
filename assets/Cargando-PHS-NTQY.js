@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BvLZGn4F.js";var t=e();function n({alto:e=240}){return(0,t.jsxs)(`div`,{className:`ui-cargando`,role:`status`,style:{minHeight:e},children:[(0,t.jsx)(`span`,{className:`ui-cargando__giro`,"aria-hidden":`true`}),(0,t.jsx)(`span`,{className:`ui-solo-lector`,children:`Cargando…`})]})}export{n as t};

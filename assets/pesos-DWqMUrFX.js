@@ -1,0 +1,1 @@
+var e=new Intl.NumberFormat(`es-AR`,{maximumFractionDigits:0}),t=t=>`$${e.format(Number(t)||0)}`;export{t};
