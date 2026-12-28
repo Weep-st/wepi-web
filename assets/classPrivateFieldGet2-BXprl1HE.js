@@ -1,1 +1,0 @@
-import{t as e}from"./assertClassBrand-CiMSLMkD.js";function t(e,t){if(t.has(e))throw TypeError(`Cannot initialize the same private elements twice on an object`)}function n(e,n,r){t(e,n),n.set(e,r)}function r(t,n,r){return t.set(e(t,n),r),r}function i(t,n){return t.get(e(t,n))}export{t as i,r as n,n as r,i as t};

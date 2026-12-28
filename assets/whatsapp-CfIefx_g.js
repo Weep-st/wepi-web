@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/mensajes-b3sjyOoA.js","assets/defineProperty-Df_FyI5P.js","assets/Servicio-Cz60BhId.js","assets/funciones-C-LKgIJK.js","assets/assertClassBrand-CXfgzXs7.js","assets/classPrivateFieldGet2-wFY5OsRt.js","assets/classPrivateMethodInitSpec-BtlHttY6.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper-D4M6sveU.js";import{t}from"./cuandoHagaFalta-BHKKa2n1.js";var n=t(()=>e(()=>import(`./mensajes-b3sjyOoA.js`).then(e=>e.servicioWhatsApp),__vite__mapDeps([0,1,2,3,4,5,6])));export{n as t};

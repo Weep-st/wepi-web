@@ -1,1 +1,0 @@
-var e=1e3,t=4;async function n(n){let r=t=>n(t*e,(t+1)*e-1),i=[],a=[await r(0)];for(let n=1;;n+=t){for(let{data:e,error:t}of a){if(t)return{data:i,error:t};i.push(...e??[])}if((a.at(-1).data?.length??0)<e)return{data:i,error:null};a=await Promise.all(Array.from({length:t},(e,t)=>r(n+t)))}}function r({data:e,error:t}){if(t)throw Error(t.message);return e??[]}export{n,r as t};

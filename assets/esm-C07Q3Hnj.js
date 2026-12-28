@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-CTmHtbAg.js","assets/dist-Bap17rQw.js","assets/chunk-DECur_0Z.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper-D4M6sveU.js";import{i as t}from"./dist-Bap17rQw.js";var n=t(`FCM`,{web:()=>e(()=>import(`./web-CTmHtbAg.js`).then(e=>new e.FCMWeb),__vite__mapDeps([0,1,2]))});export{n as FCM};
