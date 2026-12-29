@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CfpyoAhj.js";var t=e();function n(e){return(0,t.jsx)(`input`,{...e,type:`checkbox`,role:`switch`,className:`ui-interruptor`})}export{n as t};
