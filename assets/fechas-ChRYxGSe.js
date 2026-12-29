@@ -1,0 +1,1 @@
+import{n as e}from"./MomentoArgentino-Bly64HSF.js";var t=t=>(t?new e(t):e.ahora()).fecha,n=()=>`${t().slice(0,8)}01`;function r(e){let t=Math.max(1,Math.round(e/60)),[n,r]=[Math.floor(t/60),t%60];return[n&&`${n} h`,r&&`${r} min`].filter(Boolean).join(` `)}export{t as n,n as r,r as t};

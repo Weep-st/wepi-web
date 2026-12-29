@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/juego-D7c5ROhq.js","assets/defineProperty-Df_FyI5P.js","assets/Servicio-Cz60BhId.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper-D4M6sveU.js";import{t}from"./cuandoHagaFalta-DDww8eFA.js";var n=t(()=>e(()=>import(`./juego-D7c5ROhq.js`).then(e=>e.servicioMundial),__vite__mapDeps([0,1,2])));export{n as t};
