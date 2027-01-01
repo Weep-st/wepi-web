@@ -1,25 +1,39 @@
 {
   "applinks": {
-    "apps": [],
     "details": [
       {
-        "appID": "JHVX9U858F.com.wepi.app",
-        "paths": [
-          "/app",
-          "/descargar",
-          "/pedir",
-          "/pedir/*",
-          "/mis-pedidos",
-          "/mis-pedidos/*"
+        "appIDs": [
+          "JHVX9U858F.com.wepi.app"
+        ],
+        "components": [
+          { "/": "/" },
+          { "/": "/pedir" },
+          { "/": "/pedir/*" },
+          { "/": "/p/*" },
+          { "/": "/shops" },
+          { "/": "/shops/*" },
+          { "/": "/mandados" },
+          { "/": "/mandados/*" },
+          { "/": "/mis-pedidos" },
+          { "/": "/mis-pedidos/*" },
+          { "/": "/mundialista" },
+          { "/": "/mundialista/*" },
+          { "/": "/r/*" },
+          { "/": "/app" },
+          { "/": "/descargar" },
+          { "/": "/confirmar-email" }
         ]
       },
       {
-        "appID": "JHVX9U858F.com.wepi.logistic",
-        "paths": [
-          "/repartidores",
-          "/repartidores/*"
+        "appIDs": [
+          "JHVX9U858F.com.wepi.logistic"
+        ],
+        "components": [
+          { "/": "/repartidores" },
+          { "/": "/repartidores/*" }
         ]
       }
     ]
   }
 }
+

@@ -14,17 +14,5 @@
         "52:46:22:16:6D:71:84:EE:9F:57:97:9E:A9:B6:16:DE:92:DE:37:20:CD:BC:44:11:3D:45:F2:D2:80:CC:78:13"
       ]
     }
-  },
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.wepi.logistic",
-      "sha256_cert_fingerprints": [
-        "AQUI_PEGAS_TU_SHA256_DE_GOOGLE_PLAY_REPARTIDORES"
-      ]
-    }
   }
 ]
